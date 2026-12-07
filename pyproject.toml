@@ -25,7 +25,6 @@ dependencies = ["openai>=1.54.0,<3"]
 dev = ["pytest>=8.0", "ruff>=0.8"]
 
 [project.urls]
-Homepage = "https://mind-lab-ecnu.github.io/OmniEduBench/"
 Paper = "https://arxiv.org/abs/2510.26422"
 Repository = "https://github.com/ECNU-RAIL/OmniEduBench-Toolkit"
 

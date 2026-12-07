@@ -5,7 +5,6 @@
 ### A Comprehensive Chinese Benchmark for Evaluating Large Language Models in Education
 
 [![Paper](https://img.shields.io/badge/arXiv-2510.26422-b31b1b.svg)](https://arxiv.org/abs/2510.26422)
-[![Project](https://img.shields.io/badge/Project-Homepage-4c8bf5.svg)](https://mind-lab-ecnu.github.io/OmniEduBench/)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776ab.svg)](https://www.python.org/)
 [![CI](https://github.com/ECNU-RAIL/OmniEduBench-Toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/ECNU-RAIL/OmniEduBench-Toolkit/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/Code-Apache--2.0-green.svg)](LICENSE)
@@ -13,7 +12,7 @@
 
 **24,602 questions · 2 educational dimensions · 61 subjects · 12 categories · 11 question types**
 
-[Paper](https://arxiv.org/pdf/2510.26422) · [Project Page](https://mind-lab-ecnu.github.io/OmniEduBench/) · [Quick Start](#-quick-start) · [Citation](#-citation)
+[Paper](https://arxiv.org/pdf/2510.26422) · [Quick Start](#-quick-start) · [Citation](#-citation)
 
 </div>
 
