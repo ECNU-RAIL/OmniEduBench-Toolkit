@@ -12,7 +12,7 @@
 
 **24,602 questions · 2 educational dimensions · 61 subjects · 12 categories · 11 question types**
 
-[Paper](https://arxiv.org/pdf/2510.26422) · [Quick Start](#-quick-start) · [Citation](#-citation)
+[Paper](https://arxiv.org/pdf/2510.26422) · [Dataset](data/README.md) · [Quick Start](#-quick-start) · [Citation](#-citation)
 
 </div>
 
@@ -22,7 +22,7 @@
 
 - **2025-10-30** — OmniEduBench was released on arXiv.
 - **Code release** — This repository provides the reproducible inference, evaluation, validation, and reporting pipeline.
-- **Data release** — The benchmark files are undergoing a final release and licensing review. See [data/README.md](data/README.md) for the expected schema and current status.
+- **Data release** — The benchmark splits are available in [`data/`](data/README.md), with standardized fields and model-generation artifacts removed.
 
 ## 🌟 Overview
 
@@ -107,7 +107,7 @@ The inference client works with OpenAI-compatible APIs, including local vLLM/SGL
 export OPENAI_API_KEY="your-key"               # Windows PowerShell: $env:OPENAI_API_KEY="your-key"
 export OPENAI_BASE_URL="https://api.openai.com/v1"
 
-omniedubench answer data/omniedubench.jsonl outputs/predictions.jsonl \
+omniedubench answer data/knowledge_k12.jsonl outputs/predictions.jsonl \
   --model gpt-4o \
   --prediction-field gpt_4o_answer \
   --workers 8 \
@@ -155,7 +155,7 @@ The report contains overall accuracy and breakdowns by dimension, category, subj
 OmniEduBench/
 ├── assets/                    # Paper figures used by the README
 ├── configs/                   # Reproducible configuration examples
-├── data/                      # Data release notes and schema
+├── data/                      # Benchmark data, schema, and loading guide
 ├── examples/                  # Small synthetic JSONL example
 ├── src/omniedubench/
 │   ├── cli.py                 # Command-line interface
@@ -185,7 +185,7 @@ Each JSONL record follows this minimal schema:
 }
 ```
 
-See [data/README.md](data/README.md) for field definitions, category abbreviations, and release notes.
+See [data/README.md](data/README.md) for split descriptions, field definitions, and loading examples.
 
 ## 📊 Main findings
 
@@ -199,7 +199,7 @@ Please refer to the [paper](https://arxiv.org/abs/2510.26422) for complete setti
 
 ## 🤝 Contributing
 
-Issues and pull requests are welcome. Please do not commit benchmark data, model outputs, API keys, or private endpoint URLs. Run `pytest` before opening a pull request.
+Issues and pull requests are welcome. Please do not commit model outputs, raw annotation exports, API keys, or private endpoint URLs. Run `pytest` before opening a pull request.
 
 ## 📜 License
 

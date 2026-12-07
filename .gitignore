@@ -42,6 +42,9 @@
 /data/*.xlsx
 /data/*.parquet
 !/data/README.md
+!/data/knowledge_k12.jsonl
+!/data/knowledge_higher_education.jsonl
+!/data/cultivation.jsonl
 /outputs/
 /checkpoints/
 /logs/
