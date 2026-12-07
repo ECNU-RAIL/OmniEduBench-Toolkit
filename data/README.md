@@ -65,7 +65,9 @@ with open("data/knowledge_k12.jsonl", encoding="utf-8") as file:
         # Run inference or evaluation on record.
 ```
 
-Using Hugging Face Datasets:
+Using the optional [`datasets`](https://github.com/huggingface/datasets) Python library to read the same local files:
+
+> This example loads JSONL files from the cloned GitHub repository. It does not download the dataset from the Hugging Face Hub.
 
 ```python
 from datasets import load_dataset
