@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use OmniEduBench, please cite the paper below."
+title: "OmniEduBench: A Comprehensive Chinese Benchmark for Evaluating Large Language Models in Education"
+type: article
+authors:
+  - {family-names: Zhang, given-names: Min}
+  - {family-names: Chen, given-names: Hao}
+  - {family-names: Chen, given-names: Hao}
+  - {family-names: Zhang, given-names: Wenqi}
+  - {family-names: Zhu, given-names: Didi}
+  - {family-names: Lin, given-names: Xin}
+  - {family-names: Jiang, given-names: Bo}
+  - {family-names: Zhou, given-names: Aimin}
+  - {family-names: Wu, given-names: Fei}
+  - {family-names: Kuang, given-names: Kun}
+year: 2025
+doi: 10.48550/arXiv.2510.26422
+url: "https://arxiv.org/abs/2510.26422"
+repository-code: "https://github.com/ECNU-RAIL/OmniEduBench-Toolkit"

@@ -1,0 +1,2 @@
+{"id":"demo_knowledge_001","dimension":"knowledge","category":"FD","field":"Secondary mathematics","type":"single_choice","question":"若 2x + 3 = 7，则 x 等于多少？","options":{"A":"1","B":"2","C":"3","D":"4"},"answer":"B","demo_answer":"B"}
+{"id":"demo_cultivation_001","dimension":"cultivation","category":"EMH","field":"Growth mindset","type":"single_choice","question":"学生因一次考试失利而认为自己没有能力，哪种回应最有助于培养成长型思维？","options":{"A":"你确实不适合这门课。","B":"先别想了，成绩不重要。","C":"我们一起分析错题，把这次结果当作下一步改进的线索。","D":"多做题就一定不会失败。"},"answer":"C","demo_answer":"C"}

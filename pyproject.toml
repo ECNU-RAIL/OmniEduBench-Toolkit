@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "omniedubench"
+version = "0.1.0"
+description = "Inference and evaluation toolkit for the OmniEduBench Chinese educational benchmark"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+authors = [{name = "OmniEduBench Authors"}]
+keywords = ["benchmark", "education", "large-language-models", "evaluation", "chinese"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+]
+dependencies = ["openai>=1.54.0,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "ruff>=0.8"]
+
+[project.urls]
+Homepage = "https://mind-lab-ecnu.github.io/OmniEduBench/"
+Paper = "https://arxiv.org/abs/2510.26422"
+Repository = "https://github.com/ECNU-RAIL/OmniEduBench-Toolkit"
+
+[project.scripts]
+omniedubench = "omniedubench.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
