@@ -58,6 +58,7 @@ async def answer_file(
                         f"{rng_seed}:{row.get('id')}".encode()
                     ).digest(),
                 )[:shots]
+                result["demonstration_ids"] = [str(row.get("id", "")) for row in selected]
                 result[prediction_field] = await client.complete(
                     ANSWER_SYSTEM_PROMPT, build_answer_prompt(record, selected)
                 )

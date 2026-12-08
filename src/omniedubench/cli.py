@@ -54,9 +54,10 @@ def build_parser() -> argparse.ArgumentParser:
     answer.add_argument("--prediction-field", required=True)
     answer.add_argument("--workers", type=int, default=8)
     answer.add_argument("--resume", action="store_true")
-    answer.add_argument("--shots", type=int, choices=(0, 1, 3, 5), default=0)
+    answer.add_argument("--config", type=Path, help="few-shot preset JSON")
+    answer.add_argument("--shots", type=int, choices=(0, 1, 3, 5))
     answer.add_argument("--demonstrations", type=Path)
-    answer.add_argument("--seed", type=int, default=42)
+    answer.add_argument("--seed", type=int)
     _add_client_arguments(answer, model_required=True)
 
     score = subparsers.add_parser("score", help="score an existing prediction field")
@@ -87,6 +88,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0 if result["valid"] else 1
 
     if args.command == "answer":
+        preset: dict[str, Any] = {}
+        if args.config:
+            with args.config.open(encoding="utf-8") as stream:
+                preset = json.load(stream)
+            if preset.get("shots") not in (0, 1, 3, 5):
+                raise SystemExit("few-shot config shots must be one of 0, 1, 3, or 5")
+        shots = args.shots if args.shots is not None else preset.get("shots", 0)
+        seed = args.seed if args.seed is not None else preset.get("seed", 42)
         result = asyncio.run(
             answer_file(
                 args.input,
@@ -96,8 +105,8 @@ def main(argv: list[str] | None = None) -> int:
                 workers=args.workers,
                 resume=args.resume,
                 demonstrations_path=args.demonstrations,
-                shots=args.shots,
-                seed=args.seed,
+                shots=shots,
+                seed=seed,
             )
         )
         _print(result)

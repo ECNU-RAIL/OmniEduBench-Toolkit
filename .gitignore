@@ -19,6 +19,8 @@
 !/data/**
 !/examples/
 !/examples/**
+!/prompts/
+!/prompts/**
 !/src/
 !/src/**
 !/tests/
