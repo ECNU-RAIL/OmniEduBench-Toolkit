@@ -15,10 +15,20 @@ def _format_options(options: Any) -> str:
     return str(options or "")
 
 
-def build_answer_prompt(record: dict[str, Any]) -> str:
+def build_answer_prompt(
+    record: dict[str, Any], demonstrations: list[dict[str, Any]] | None = None
+) -> str:
     options = _format_options(record.get("options"))
     option_block = f"\n选项：\n{options}" if options else ""
-    return (
+    prompt = ""
+    if demonstrations:
+        prompt += "以下是同类任务的示例，请参考作答格式：\n\n"
+        for index, example in enumerate(demonstrations, start=1):
+            prompt += (
+                f"示例 {index}\n题目：{example.get('question', '')}\n"
+                f"答案：{example.get('answer', '')}\n\n"
+            )
+    return prompt + (
         "请回答下面的题目。选择题只输出选项字母；判断题只输出“对”或“错”；"
         "其他题型给出简洁、直接的答案。\n\n"
         f"维度：{record.get('dimension', '')}\n"

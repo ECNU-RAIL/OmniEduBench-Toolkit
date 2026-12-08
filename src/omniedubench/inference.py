@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 from pathlib import Path
 from typing import Any
 
@@ -16,7 +17,17 @@ async def answer_file(
     prediction_field: str,
     workers: int = 8,
     resume: bool = False,
+    demonstrations_path: str | Path | None = None,
+    shots: int = 0,
+    seed: int = 42,
 ) -> dict[str, int]:
+    if shots < 0:
+        raise ValueError("shots must be non-negative")
+    if shots and demonstrations_path is None:
+        raise ValueError("a separate development JSONL is required when shots > 0")
+    demonstrations = list(read_jsonl(demonstrations_path)) if demonstrations_path else []
+    if shots and len(demonstrations) < shots:
+        raise ValueError(f"development JSONL has fewer than {shots} examples")
     output = Path(output_path)
     if output.exists() and not resume:
         raise FileExistsError(f"{output} exists; pass --resume or choose another output")
@@ -31,8 +42,24 @@ async def answer_file(
         async with semaphore:
             result = dict(record)
             try:
+                candidates = [
+                    row
+                    for row in demonstrations
+                    if str(row.get("id")) != str(record.get("id"))
+                    and row.get("dimension") == record.get("dimension")
+                ]
+                if len(candidates) < shots:
+                    raise ValueError("not enough same-dimension development examples")
+                digest = hashlib.sha256(f"{seed}:{record.get('id')}".encode()).digest()
+                rng_seed = int.from_bytes(digest[:8], "big")
+                selected = sorted(
+                    candidates,
+                    key=lambda row: hashlib.sha256(
+                        f"{rng_seed}:{row.get('id')}".encode()
+                    ).digest(),
+                )[:shots]
                 result[prediction_field] = await client.complete(
-                    ANSWER_SYSTEM_PROMPT, build_answer_prompt(record)
+                    ANSWER_SYSTEM_PROMPT, build_answer_prompt(record, selected)
                 )
             except Exception as exc:
                 result["error"] = f"{type(exc).__name__}: {exc}"

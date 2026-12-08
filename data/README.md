@@ -15,6 +15,8 @@ OmniEduBench is a comprehensive Chinese benchmark for evaluating large language 
 
 All files use UTF-8 encoded [JSON Lines](https://jsonlines.org/): one JSON object per line. Intermediate model predictions, automatic evaluation fields, and annotation-platform metadata are not included.
 
+These are evaluation data files. The paper's few-shot examples are drawn from a separate development set; do not use these evaluation files as the demonstration pool.
+
 ## Schema
 
 Every record contains the following fields:

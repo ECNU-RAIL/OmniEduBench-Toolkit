@@ -12,7 +12,7 @@
 
 **24,602 questions · 2 educational dimensions · 61 subjects · 12 categories · 11 question types**
 
-[Paper](https://arxiv.org/pdf/2510.26422) · [Dataset](data/README.md) · [Quick Start](#-quick-start) · [Citation](#-citation)
+[Paper](https://arxiv.org/pdf/2510.26422) · [Dataset](data/README.md) · [Toolkit](#-toolkit) · [Quick Start](#-quick-start) · [Citation](#-citation)
 
 </div>
 
@@ -21,8 +21,8 @@
 ## 🔥 News
 
 - **2025-10-30** — OmniEduBench was released on arXiv.
-- **Code release** — This repository provides the reproducible inference, evaluation, validation, and reporting pipeline.
-- **Data release** — The benchmark splits are available in [`data/`](data/README.md), with standardized fields and model-generation artifacts removed.
+- **Dataset** — Three benchmark files are provided in [`data/`](data/README.md).
+- **Toolkit** — Run inference, paper-aligned 0/1/3/5-shot settings, scoring, and result summaries with the included CLI.
 
 ## 🌟 Overview
 
@@ -48,6 +48,17 @@ The benchmark evaluates two complementary dimensions:
 | **Total** | **24,602** | **61** | **12** | Comprehensive Chinese educational evaluation |
 
 The knowledge dimension includes 11 common exam formats: single choice, multiple choice, fill-in-the-blank, short answer, composite question, term explanation, true/false, calculation, logical reasoning, case analysis, and essay questions. The paper also introduces **OmniEduBench-HARD**, a challenging subset on which even strong contemporary models remain below 50% accuracy.
+
+## 📦 Dataset and toolkit
+
+This repository contains two parts: the **OmniEduBench dataset** and the **OmniEduBench Toolkit** for running model evaluations on it.
+
+| Part | Contents |
+|:--|:--|
+| Dataset | K–12 knowledge, higher-education knowledge, and cultivation JSONL files in [`data/`](data/README.md) |
+| Toolkit | Prompt construction, API-based inference, exact/LLM-assisted scoring, validation, and reports in [`src/omniedubench/`](src/omniedubench/) |
+
+The paper evaluates zero-shot and 1/3/5-shot prompting. Few-shot examples come from a development set separate from evaluation. Supply that development JSONL with `--demonstrations`; the released evaluation files are not used as demonstrations.
 
 ## 🧭 Evaluation pipeline
 
@@ -114,6 +125,19 @@ omniedubench answer data/knowledge_k12.jsonl outputs/predictions.jsonl \
   --resume
 ```
 
+To run a paper-aligned few-shot setting, pass a separate development JSONL containing `id`, `dimension`, `question`, and `answer`. The selected examples are reproducible for each evaluation record and seed.
+
+```bash
+omniedubench answer data/knowledge_k12.jsonl outputs/predictions_3shot.jsonl \
+  --model gpt-4o \
+  --prediction-field gpt_4o_answer \
+  --shots 3 \
+  --demonstrations path/to/development.jsonl \
+  --seed 42
+```
+
+Use `--shots 0`, `1`, `3`, or `5`. The paper describes the shot count and separate development split, but does not provide the exact demonstration-selection procedure in its main text; this toolkit uses a seeded per-question sample. Record the development file and seed when reporting results.
+
 For a local endpoint without authentication, set `OPENAI_API_KEY=EMPTY` and point `OPENAI_BASE_URL` to the server.
 
 ### 4. Score predictions
@@ -154,7 +178,7 @@ The report contains overall accuracy and breakdowns by dimension, category, subj
 ```text
 OmniEduBench/
 ├── assets/                    # Paper figures used by the README
-├── configs/                   # Reproducible configuration examples
+├── configs/                   # Model and experiment configuration examples
 ├── data/                      # Benchmark data, schema, and loading guide
 ├── examples/                  # Small synthetic JSONL example
 ├── src/omniedubench/
@@ -163,7 +187,7 @@ OmniEduBench/
 │   ├── inference.py           # Resumable batched generation
 │   ├── evaluation.py          # Exact and LLM-assisted scoring
 │   ├── io.py                  # Streaming JSONL utilities
-│   ├── prompts.py             # Versioned prompts
+│   ├── prompts.py             # Zero/few-shot prompt construction
 │   └── reporting.py           # Aggregate metrics
 └── tests/                     # Offline unit tests
 ```

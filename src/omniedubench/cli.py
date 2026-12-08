@@ -54,6 +54,9 @@ def build_parser() -> argparse.ArgumentParser:
     answer.add_argument("--prediction-field", required=True)
     answer.add_argument("--workers", type=int, default=8)
     answer.add_argument("--resume", action="store_true")
+    answer.add_argument("--shots", type=int, choices=(0, 1, 3, 5), default=0)
+    answer.add_argument("--demonstrations", type=Path)
+    answer.add_argument("--seed", type=int, default=42)
     _add_client_arguments(answer, model_required=True)
 
     score = subparsers.add_parser("score", help="score an existing prediction field")
@@ -92,6 +95,9 @@ def main(argv: list[str] | None = None) -> int:
                 args.prediction_field,
                 workers=args.workers,
                 resume=args.resume,
+                demonstrations_path=args.demonstrations,
+                shots=args.shots,
+                seed=args.seed,
             )
         )
         _print(result)
