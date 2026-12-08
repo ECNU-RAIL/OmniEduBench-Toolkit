@@ -136,7 +136,7 @@ omniedubench answer data/knowledge_k12.jsonl outputs/predictions_3shot.jsonl \
   --seed 42
 ```
 
-Use `--shots 0`, `1`, `3`, or `5`. The matching presets are in [`configs/few_shot/`](configs/few_shot/). To use one, replace `--shots 3 --seed 42` with `--config configs/few_shot/3-shot.json`. The selected `demonstration_ids` are included on each prediction row. The paper describes the shot count and separate development split, but does not provide the exact demonstration-selection procedure in its main text; this toolkit uses a seeded per-question sample. Record the development file and seed when reporting results.
+Use `--shots 0`, `1`, `3`, or `5`; the default seed is `42`. The selected `demonstration_ids` are included on each prediction row. The paper describes the shot count and separate development split, but does not provide the exact demonstration-selection procedure in its main text; this toolkit uses a seeded per-question sample. Record the development file and seed when reporting results.
 
 For a local endpoint without authentication, set `OPENAI_API_KEY=EMPTY` and point `OPENAI_BASE_URL` to the server.
 
@@ -178,8 +178,7 @@ The report contains overall accuracy and breakdowns by dimension, category, subj
 ```text
 OmniEduBench/
 ├── assets/                    # Paper figures used by the README
-├── configs/
-│   └── few_shot/              # 0/1/3/5-shot presets
+├── configs/                   # Model configuration example
 ├── data/                      # Benchmark data, schema, and loading guide
 ├── examples/                  # Synthetic example and development-set format
 ├── prompts/                   # Prompt-template guide; implementation is versioned in code
